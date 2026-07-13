@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const chalk = require("chalk")
-const validator = require("validator")
+const validator = require("validator");
+const { json } = require("node:stream/consumers");
 // const readline = require("readline");
 
 // const rl = readline.createInterface({
@@ -70,6 +71,10 @@ const simpanContact = (nama, email, noHP) => {
 
 const listContact = () => {
   const contacts = loadContact()
+  if (contacts.length === 0) {
+    console.log(chalk.red.inverse.bold("belum ada kontak tersimpan!"))
+    return false;
+  }
   console.log(chalk.blue.inverse.bold("Daftar kontak : "));
   contacts.forEach((contact, i) => {
     console.log(`${i + 1}. ${contact.nama} - ${contact.noHP}`)
